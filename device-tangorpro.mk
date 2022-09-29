@@ -49,7 +49,7 @@ DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += device/google/tangorpro/device_frame
 # go/lyric-soong-variables
 $(call soong_config_set,lyric,camera_hardware,tangorpro)
 $(call soong_config_set,lyric,tuning_product,tangor)
-$(call soong_config_set,google3a_config,target_device,cloudripper)
+$(call soong_config_set,google3a_config,target_device,tangorpro)
 
 ifeq ($(filter factory_tangorpro, $(TARGET_PRODUCT)),)
 include device/google/tangorpro/uwb/uwb_calibration.mk
@@ -166,8 +166,8 @@ PRODUCT_PACKAGES_DEBUG += \
 PRODUCT_PACKAGES += \
     android.hardware.lights-service.tangorpro
 
-# Use GmsCorePrebuilt y2022w28
-USE_GMSCORE_PREBUILT_Y2022W28 := true
+# Use GmsCorePrebuilt y2022w39
+USE_GMSCORE_PREBUILT_Y2022W39 := true
 
 # Device features
 PRODUCT_COPY_FILES += \
