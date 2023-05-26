@@ -153,6 +153,27 @@
         <!-- Nominal White Z --> <item>1.1273</item>
     </string-array>
 
+    <!-- The CCT closest to the white coordinates (primary) above and in SurfaceControl, as
+         calculated by ColorSpace#cctToXyz, such that the transition from DWB being "on" with
+         a computed matrix to the disabled identity matrix is as small as possible. -->
+    <integer name="config_displayWhiteBalanceDisplayNominalWhiteCct">6543</integer>
+
+    <!-- Range minimums corresponding to config_displayWhiteBalanceDisplaySteps. For example, if the
+         range minimums are [0, 3000] and the steps are [10, 20] then between 0 and 3000, exclusive,
+         the step between them will be 10 (i.e. 0, 10, 20, etc.) and the step between 3000 and the
+         maximum value is 20 (i.e. 3000, 3020, 3040, etc.). -->
+    <integer-array name="config_displayWhiteBalanceDisplayRangeMinimums">
+        <item>0</item>
+    </integer-array>
+
+    <!-- Steps corresponding to config_displayWhiteBalanceDisplayRangeMinimums. For example, if the
+         range minimums are [0, 3000] and the steps are [10, 20] then between 0 and 3000, exclusive,
+         the step between them will be 10 (i.e. 0, 10, 20, etc.) and the step between 3000 and the
+         maximum value is 20 (i.e. 3000, 3020, 3040, etc.). -->
+    <integer-array name="config_displayWhiteBalanceDisplaySteps">
+        <item>40</item>
+    </integer-array>
+
     <!-- See DisplayWhiteBalanceThrottler.
          The debounce time (in milliseconds) for increasing the screen color temperature, throttled
          if time > lastTime + debounce. Must be non-negative. -->
@@ -464,9 +485,6 @@
     <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
     <integer name="config_autoBrightnessDarkeningLightDebounce">4000</integer>
 
-    <!-- the number of the max cached processes in the system. -->
-    <integer name="config_customizedMaxCachedProcesses">64</integer>
-
     <integer-array name="config_ambientThresholdLevels">
         <item>2</item>
         <item>3</item>
@@ -569,6 +587,14 @@
         <item>3</item> <!-- COLOR_MODE_AUTOMATIC -->
     </integer-array>
 
+    <!-- Override the "touch slop" value used by ViewConfiguration.
+        This prevents misclassification of gestures as long presses, by reducing the
+        distance that the pointer can travel while still being treated as "stationary".
+        The default value is 8dp, which is roughly 1.5mm on this device. On another
+        reference device, the touch slop was estimated at ~ 1 mm. Therefore, set the
+        touch slop to 8/1.5 =~ 5 dp to make it closer to the reference device. -->
+   <dimen name="config_viewConfigurationTouchSlop">5dp</dimen>
+
     <!-- The default volume for the notification stream -->
     <integer name="config_audio_notif_vol_default">0</integer>
 
@@ -616,4 +642,7 @@
     <bool name="config_batteryStatsResetOnUnplugHighBatteryLevel">false</bool>
     <!-- Whether to reset Battery Stats on unplug if the battery was significantly charged -->
     <bool name="config_batteryStatsResetOnUnplugAfterSignificantCharge">false</bool>
+
+    <!-- Show shortcut hit string in context menu. -->
+    <bool name="config_showMenuShortcutsWhenKeyboardPresent">true</bool>
 </resources>
