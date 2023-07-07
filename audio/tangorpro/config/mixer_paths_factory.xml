@@ -12,6 +12,7 @@
     <ctl name="MIC Record Soft Gain (dB)" value="0"/>
 
     <ctl name="EP1 TX Mixer TDM_0_TX" value="0" />
+    <ctl name="EP5 TX Mixer INTERNAL_MIC_US_TX" value="0" />
     <ctl name="DEFAULT_MIC_ID" value="0" />
     <ctl name="MIC0" value="0" />
     <ctl name="MIC1" value="0" />
@@ -21,6 +22,10 @@
 
     <ctl name="TDM_0_RX Mixer US" value="0" />
     <ctl name="US Record Enable" value="0" />
+    <ctl name="ASPRX1 Slot Position" value="0"/>
+    <ctl name="R ASPRX1 Slot Position" value="1"/>
+    <ctl name="L2 ASPRX1 Slot Position" value="0"/>
+    <ctl name="R2 ASPRX1 Slot Position" value="1"/>
 
     <path name="mfg-playback">
     </path>
@@ -40,9 +45,17 @@
         <ctl name="EP1 TX Mixer TDM_0_TX" value="1" />
     </path>
 
+    <path name="mfg-record usb-headset-mic">
+        <ctl name="Audio Capture Mic Source" value="USB_MIC"/>
+        <ctl name="USB Playback EP ID v2" value="0" />
+        <ctl name="USB Capture EP ID v2" value="1" />
+        <ctl name="USB Capture FORMAT v2" value="1" />
+        <ctl name="USB Config To AoC v2" value="1"/>
+        <ctl name="EP1 TX Mixer USB_TX" value="1"/>
+    </path>
+
     <path name="us-mfg-record">
-        <ctl name="US Record Enable" value="1" />
-        <ctl name="EP1 TX Mixer TDM_0_TX" value="1" />
+        <ctl name="EP5 TX Mixer INTERNAL_MIC_US_TX" value="1" />
     </path>
 
     <path name="mic1-status">
@@ -98,7 +111,7 @@
     </path>
 
     <path name="usb-capture-gain">
-        <ctl name="Headset Capture Volume" />
+        <ctl name="MIC Record Soft Gain (dB)" />
     </path>
 
     <path name="mic1-only">
@@ -111,7 +124,7 @@
     </path>
 
     <path name="mic2-only">
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="1" />
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="3" />
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="-1" />
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="-1" />
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1" />
@@ -139,13 +152,58 @@
 
     <path name="mic-all">
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0" />
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1" />
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3" />
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2" />
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1" />
         <ctl name="MIC0" value="1" />
         <ctl name="MIC1" value="1" />
         <ctl name="MIC2" value="1" />
         <ctl name="MIC Record Soft Gain (dB)" value="0" />
+    </path>
+
+    <path name="us-mic1-only">
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="0" value="0" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="1" value="-1" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="2" value="-1" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="3" value="-1" />
+        <ctl name="MIC0" value="1" />
+        <ctl name="MIC Record Soft Gain (dB)" value="0" />
+    </path>
+
+    <path name="us-mic2-only">
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="0" value="3" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="1" value="-1" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="2" value="-1" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="3" value="-1" />
+        <ctl name="MIC1" value="1" />
+        <ctl name="MIC Record Soft Gain (dB)" value="0" />
+    </path>
+
+    <path name="us-mic3-only">
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="0" value="2" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="1" value="-1" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="2" value="-1" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="3" value="-1" />
+        <ctl name="MIC2" value="1" />
+        <ctl name="MIC Record Soft Gain (dB)" value="0" />
+    </path>
+
+    <path name="us-mic-all">
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="0" value="0" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="1" value="3" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="2" value="2" />
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="3" value="-1" />
+        <ctl name="MIC0" value="1" />
+        <ctl name="MIC1" value="1" />
+        <ctl name="MIC2" value="1" />
+        <ctl name="MIC Record Soft Gain (dB)" value="0" />
+    </path>
+
+    <path name="cs35l41-us-config">
+        <ctl name="ASPRX1 Slot Position" value="2"/>
+        <ctl name="R ASPRX1 Slot Position" value="3"/>
+        <ctl name="L2 ASPRX1 Slot Position" value="2"/>
+        <ctl name="R2 ASPRX1 Slot Position" value="3"/>
     </path>
 
     <path name="amp_iv-only">
@@ -413,6 +471,7 @@
 
     <path name="mfg-playback usb-headphones">
         <ctl name="USB Dev ID v2" value="2" />
+        <ctl name="USB Capture EP ID v2" value="0" />
         <ctl name="USB Playback EP ID v2" value="1" />
         <ctl name="USB Playback FORMAT v2" value="6" />
         <ctl name="USB Playback SR v2" value="48000" />
@@ -423,6 +482,7 @@
     </path>
 
     <path name="us-mfg-playback speaker">
+        <path name="cs35l41-us-config" />
         <ctl name="TDM_0_RX Sample Rate" value="SR_96K" />
         <ctl name="TDM_0_TX Sample Rate" value="SR_96K" />
         <ctl name="TDM_0_RX Mixer US" value="1" />
@@ -567,11 +627,13 @@
     </path>
 
     <path name="loopback-usb-mic-speaker">
+        <ctl name="Audio Capture Mic Source" value='USB_MIC' />
         <ctl name="USB Capture FORMAT v2" value="1" />
         <ctl name="MIC Record Soft Gain (dB)" value="0" />
     </path>
 
     <path name="loopback-usb-mic-usb-headphone">
+        <ctl name="Audio Capture Mic Source" value='USB_MIC' />
         <ctl name="USB Capture FORMAT v2" value="1" />
         <ctl name="MIC Record Soft Gain (dB)" value="0" />
     </path>
