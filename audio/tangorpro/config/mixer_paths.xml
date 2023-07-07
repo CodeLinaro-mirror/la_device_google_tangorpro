@@ -30,6 +30,9 @@
     <ctl name="PCM Stream Wait Time in MSec" value="100"/>
     <ctl name="Voice PCM Stream Wait Time in MSec" value="500"/>
 
+    <!-- Enable it when AOC is ready to trim delay and padding -->
+    <ctl name="Gapless Offload Enable" value="1"/>
+
     <!-- TDM 0 setting -->
     <ctl name="TDM_0_RX Chan" value="Four"/>
     <ctl name="TDM_0_RX Format" value="S32_LE"/>
@@ -109,13 +112,13 @@
     <ctl name="L2 DSP1 Firmware" value="Protection"/>
     <ctl name="R2 DSP1 Firmware" value="Protection"/>
     <ctl name="DSP RX1 Source" value="ASPRX1"/>
-    <ctl name="DSP RX2 Source" value="ASPRX1"/>
+    <ctl name="DSP RX2 Source" value="ASPRX2"/>
     <ctl name="R DSP RX1 Source" value="ASPRX1"/>
-    <ctl name="R DSP RX2 Source" value="ASPRX1"/>
+    <ctl name="R DSP RX2 Source" value="ASPRX2"/>
     <ctl name="L2 DSP RX1 Source" value="ASPRX1"/>
-    <ctl name="L2 DSP RX2 Source" value="ASPRX1"/>
+    <ctl name="L2 DSP RX2 Source" value="ASPRX2"/>
     <ctl name="R2 DSP RX1 Source" value="ASPRX1"/>
-    <ctl name="R2 DSP RX2 Source" value="ASPRX1"/>
+    <ctl name="R2 DSP RX2 Source" value="ASPRX2"/>
     <ctl name="Boost Peak Current Limit" value="3.50A"/>
     <ctl name="R Boost Peak Current Limit" value="3.50A"/>
     <ctl name="L2 Boost Peak Current Limit" value="3.50A"/>
@@ -151,6 +154,7 @@
     <ctl name="TDM_0_RX Mixer NoHost1" value="0"/>
     <ctl name="TDM_0_RX Mixer VOIP" value="0"/>
     <ctl name="TDM_0_RX Mixer RAW" value="0"/>
+    <ctl name="TDM_0_RX Mixer US" value="0"/>
 
     <ctl name="TDM_1_RX Mixer EP1" value="0"/>
     <ctl name="TDM_1_RX Mixer EP2" value="0"/>
@@ -183,6 +187,7 @@
     <ctl name="BT_RX Mixer EP7" value="0"/>
     <ctl name="BT_RX Mixer NoHost1" value="0"/>
     <ctl name="BT_RX Mixer VOIP" value="0"/>
+    <ctl name="BT_RX Mixer RAW" value="0"/>
 
     <ctl name="INCALL_RX Mixer EP1" value="0"/>
     <ctl name="INCALL_RX Mixer EP2" value="0"/>
@@ -248,6 +253,7 @@
     <ctl name="EP6 TX Mixer INCALL_TX" value="0"/>
     <ctl name="NoHost1 TX Mixer INCALL_TX" value="0"/>
 
+    <ctl name="EP5 TX Mixer INTERNAL_MIC_US_TX" value="0"/>
     <ctl name="EP4 TX Mixer I2S_2_TX" value="0"/>
 
     <!-- AoC Mic setting -->
@@ -280,6 +286,12 @@
     <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="-1"/>
     <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
     <ctl name="Audio Capture Mic Source" value="Builtin_MIC"/>
+
+    <!-- audio Ultrasound mic default state -->
+    <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="0" value="-1"/>
+    <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="1" value="-1"/>
+    <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="2" value="-1"/>
+    <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="3" value="-1"/>
 
     <!-- sidetone controls -->
     <ctl name="Sidetone Enable" value="0"/>
@@ -414,6 +426,10 @@
     <path name="low-latency-playbackP hearing-aid">
     </path>
 
+    <path name="ultrasound-playbackP">
+        <ctl name="TDM_0_RX Mixer US" value="1"/>
+    </path>
+
     <path name="raw-playbackP">
         <ctl name="TDM_0_RX Mixer RAW" value="1"/>
     </path>
@@ -427,6 +443,10 @@
 
     <path name="raw-playbackP usb-dock">
         <ctl name="USB_RX Mixer RAW" value="1"/>
+    </path>
+
+    <path name="raw-playbackP bt">
+        <ctl name="BT_RX Mixer RAW" value="1"/>
     </path>
 
     <path name="raw-playbackP hearing-aid">
@@ -445,6 +465,10 @@
 
     <path name="mmap-playbackP usb-dock">
         <ctl name="USB_RX Mixer EP1" value="1"/>
+    </path>
+
+    <path name="mmap-playbackP bt">
+        <ctl name="BT_RX Mixer EP1" value="1"/>
     </path>
 
     <path name="mmap-playbackP usb-tty-full">
@@ -566,6 +590,10 @@
     </path>
 
     <!-- audio capture dynamic route -->
+    <path name="ultrasound-recordC">
+        <ctl name="EP5 TX Mixer INTERNAL_MIC_US_TX" value="1"/>
+    </path>
+
     <path name="audio-recordC">
         <ctl name="EP1 TX Mixer INTERNAL_MIC_TX" value="1"/>
     </path>
@@ -675,12 +703,20 @@
         <ctl name="EP3 TX Mixer USB_TX" value="1"/>
     </path>
 
+    <path name="low-latency-recordC bt-mic">
+        <ctl name="EP3 TX Mixer BT_TX" value="1"/>
+    </path>
+
     <path name="mmap-recordC">
         <ctl name="EP2 TX Mixer INTERNAL_MIC_TX" value="1"/>
     </path>
 
     <path name="mmap-recordC usb-headset-mic">
         <ctl name="EP2 TX Mixer USB_TX" value="1"/>
+    </path>
+
+    <path name="mmap-recordC bt-mic">
+        <ctl name="EP2 TX Mixer BT_TX" value="1"/>
     </path>
 
     <!-- codec setting -->>
@@ -740,7 +776,34 @@
     </path>
 
     <path name="speaker-safe">
-        <ctl name="R Boost Peak Current Limit" value="3.50A"/>
+        <path name="speaker"/>
+    </path>
+
+    <path name="speaker-amp1">
+        <ctl name="Boost Peak Current Limit" value="4.50A"/>
+        <!-- Set digital gain -->
+        <ctl name="Digital PCM Volume" value="817"/>
+        <ctl name="Main AMP Enable Switch" value="1"/>
+    </path>
+
+    <path name="speaker-amp2">
+        <ctl name="L2 Boost Peak Current Limit" value="4.50A"/>
+        <!-- Set digital gain -->
+        <ctl name="L2 Digital PCM Volume" value="817"/>
+        <ctl name="L2 Main AMP Enable Switch" value="1"/>
+    </path>
+
+    <path name="speaker-amp3">
+        <ctl name="R2 Boost Peak Current Limit" value="4.50A"/>
+        <!-- Set digital gain -->
+        <ctl name="R2 Digital PCM Volume" value="817"/>
+        <ctl name="R2 Main AMP Enable Switch" value="1"/>
+    </path>
+
+    <path name="speaker-amp4">
+        <ctl name="R Boost Peak Current Limit" value="4.50A"/>
+        <!-- Set digital gain -->
+        <ctl name="R Digital PCM Volume" value="817"/>
         <ctl name="R Main AMP Enable Switch" value="1"/>
     </path>
 
@@ -748,7 +811,7 @@
     <path name="handset-mic">
         <ctl name="Mic Spatial Module Enable" value="1"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="MIC DC Blocker" value="1"/>
@@ -760,7 +823,7 @@
 
     <path name="voice-handset-mic">
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="MIC DC Blocker" value="1"/>
@@ -774,19 +837,19 @@
     <path name="speaker-mic">
         <ctl name="Mic Spatial Module Enable" value="1"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="MIC DC Blocker" value="1"/>
     </path>
 
     <path name="speaker-mic-post">
-        <ctl name="MIC Record Soft Gain (dB)" value="0"/>
+        <ctl name="MIC Record Soft Gain (dB)" value="22"/>
     </path>
 
     <path name="voice-speaker-mic">
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="MIC DC Blocker" value="1"/>
@@ -800,7 +863,7 @@
     <path name="camcorder-mic">
         <ctl name="Mic Spatial Module Enable" value="1"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="MIC DC Blocker" value="1"/>
@@ -812,7 +875,7 @@
 
     <path name="voice-recog-mic">
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="MIC DC Blocker" value="1"/>
@@ -825,7 +888,7 @@
     <path name="voice-recog-aec-mic">
         <ctl name="Audio Capture Eraser Enable" value="1"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="MIC DC Blocker" value="1"/>
@@ -838,7 +901,7 @@
 
     <path name="unprocessed-mic">
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="MIC DC Blocker" value="1"/>
@@ -850,7 +913,7 @@
 
     <path name="unprocessed-dual-mic">
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="MIC DC Blocker" value="1"/>
@@ -862,7 +925,7 @@
 
     <path name="unprocessed-triple-mic">
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="MIC DC Blocker" value="1"/>
@@ -872,9 +935,19 @@
         <ctl name="MIC Record Soft Gain (dB)" value="5"/>
     </path>
 
+    <path name="ultrasound-mic">
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="0" value="0"/>
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="1" value="3"/>
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="2" value="2"/>
+        <ctl name="BUILDIN US MIC ID CAPTURE LIST" id="3" value="-1"/>
+    </path>
+
+    <path name="ultrasound-mic-post">
+    </path>
+
     <path name="bt-mic">
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="Audio Capture Mic Source" value="BT_MIC"/>
@@ -887,7 +960,7 @@
 
     <path name="usb-headset-mic">
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="0" value="0"/>
-        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="1"/>
+        <ctl name="BUILDIN MIC ID CAPTURE LIST" id="1" value="3"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="2" value="2"/>
         <ctl name="BUILDIN MIC ID CAPTURE LIST" id="3" value="-1"/>
         <ctl name="Audio Capture Mic Source" value="USB_MIC"/>
@@ -897,6 +970,20 @@
     <path name="usb-headset-mic-post">
         <ctl name="MIC Record Soft Gain (dB)" value="0"/>
     </path>
+
+    <!-- cs35l41 specific path for rotation start -->
+    <path name="cs35l41-rotation-0">
+    </path>
+
+    <path name="cs35l41-rotation-90">
+    </path>
+
+    <path name="cs35l41-rotation-180">
+    </path>
+
+    <path name="cs35l41-rotation-270">
+    </path>
+    <!-- cs35l41 specific path for rotation end -->
 
     <!-- cs35l41 specific path to load firmware in cs35l41.c -->
     <path name="cs35l41-load-protection-firmware-start">
@@ -919,4 +1006,12 @@
         <ctl name="R2 DSP1 Preload Switch" value="1" />
     </path>
     <!-- cs35l41 specific path to load firmware in cs35l41.c end-->
+
+    <!-- cs35l41 specific path to config ultrasound -->
+    <path name="cs35l41-us-config">
+        <ctl name="ASPRX2 Slot Position" value="2"/>
+        <ctl name="R ASPRX2 Slot Position" value="3"/>
+        <ctl name="DSP RX2 Source" value="ASPRX2"/>
+        <ctl name="R DSP RX2 Source" value="ASPRX2"/>
+    </path>
 </mixer>
