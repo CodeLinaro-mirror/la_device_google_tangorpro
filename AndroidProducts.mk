@@ -16,6 +16,7 @@
 
 PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/aosp_tangorpro.mk \
+    $(LOCAL_DIR)/aosp_tangorpro_hwasan.mk \
     $(LOCAL_DIR)/factory_tangorpro.mk
 
 COMMON_LUNCH_CHOICES := \
